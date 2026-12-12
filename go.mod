@@ -1,4 +1,4 @@
-module DockerFirstImage
+module github.com/Krotinvl/todo-list
 
 go 1.25.0
 

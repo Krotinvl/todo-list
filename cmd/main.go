@@ -1,21 +1,27 @@
+// cmd/main.go
 package main
 
 import (
 	"fmt"
 	"net/http"
 
+	"github.com/Krotinvl/todo-list/database"
+	"github.com/Krotinvl/todo-list/handlers"
 	"github.com/go-chi/chi/v5"
 )
 
 func main() {
+	database.ConnectDB()
+
 	r := chi.NewRouter()
 
-	r.Get("/", func(w http.ResponseWriter, r *http.Request) {
-		w.Write([]byte("Hello World!"))
-	})
+	r.Get("/tasks", handlers.GetTasks)
+	r.Post("/tasks", handlers.PostTask)
+	r.Get("/tasks/{id}", handlers.GetTaskByID)
+	r.Delete("/tasks/{id}", handlers.DeleteTask)
 
 	if err := http.ListenAndServe(":3000", r); err != nil {
-		fmt.Printf("Start Server error: %s", err.Error())
+		fmt.Printf("Start server error: %s", err.Error())
 		return
 	}
 }

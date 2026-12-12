@@ -1,11 +1,11 @@
 package database
 
 import (
-	"DockerFirstImage/models"
 	"fmt"
 	"log"
 	"os"
 
+	"github.com/Krotinvl/todo-list/models"
 	"gorm.io/driver/postgres"
 	"gorm.io/gorm"
 	"gorm.io/gorm/logger"
