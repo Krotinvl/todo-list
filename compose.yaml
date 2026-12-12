@@ -1,5 +1,23 @@
 services:
-  server:
+  web:
     build: .
+    env_file:
+      - .env
     ports:
-      - "8080:8080"
+      - "3000:3000"
+    volumes:
+      - .:/usr/src/app
+    command: go run cmd/main.go
+  db:
+    image: registry.yandexcloud.net/crp9b8q3fv2ihqmah34i/postgres:17.11-alpine
+    environment:
+      - POSTGRES_USER=${DB_USER}
+      - POSTGRES_PASSWORD=${DB_PASSWORD}
+      - POSTGRES_NAME=${DB_NAME}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-db:/var/lib/postgresql/data
+
+volumes:
+  postgres-db:
